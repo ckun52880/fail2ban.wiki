@@ -7,4 +7,5 @@
 <h2>FAQ</h2>
 * <h4>Configuration</h4>
   - [Properly fail2ban configuration](Properly-fail2ban-configuration)
+  - [Fail2ban Troubleshooting](Troubleshooting)
   - [How fail2ban substitution resp. runtime interpolation works](How-fail2ban-substitution-resp.-runtime-interpolation-works)
