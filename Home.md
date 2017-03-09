@@ -1,6 +1,4 @@
-<h2><img src="https://avatars1.githubusercontent.com/u/1087378?v=3&s=200" height="64" align="middle"/> Fail2ban</h2>
-
-<h3>Welcome to the fail2ban wiki!</h3>
+<h2><img src="https://avatars1.githubusercontent.com/u/1087378?v=3&s=200" height="64" align="middle"/> Fail2ban · Welcome to the fail2ban wiki!</h2>
 
 <h3>Getting started</h3>
 * [How fail2ban works](How-fail2ban-works)
