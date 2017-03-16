@@ -96,7 +96,6 @@ Now if you want for example an Nginx filter to read all your Nginx Access Logs f
 Edit the line in `paths-common.local` or `paths-debian.local` (whichever you are using) and add the entry with `nginx_access_log` line as follows<br/>
 `[DEFAULT]`<br/>
 `nginx_access_log = /var/log/nginx/*access*.log`<br/>
-<br/>
 Then in your jail you would rather use<br/>
 `logpath = %(nginx_access_log)s`<br/>
 
