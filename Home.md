@@ -14,6 +14,8 @@
 * #### Banning
   - [Fail2ban does not detect some authentication failures resp. banning does not occurred](How-fail2ban-works)
   - [Fail2ban detects resp. incorrectly blocks some authentication attempts as failure (e. g. bans my IP address)](How-fail2ban-works)
+  - [Fail2ban does not ban and logs include iptables v...: unknown option "-w"](How-fail2ban-works)
+
 * #### Configuration
   - [Properly fail2ban configuration](Properly-fail2ban-configuration)
   - [Fail2ban Troubleshooting](Troubleshooting)
