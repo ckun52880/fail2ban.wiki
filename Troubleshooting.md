@@ -1,4 +1,4 @@
-Please read [properly fail2ban configuration](Properly-fail2ban-configuration) carefully before and follow the instructions there.<br/>
+Please read [proper fail2ban configuration](Properly-fail2ban-configuration) carefully before and follow the instructions there.<br/>
 Many issues are configuration-related and can be relative easy rectified by the adjustment of the configuration.
 
 ***
