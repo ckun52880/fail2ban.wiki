@@ -3,14 +3,14 @@ But you can write resp. configure your own action to [ban something other as hos
 
 Fail2Ban comes out-of-the-box ready to read many standard log files, such as those for sshd and Apache, and is easy to configure to read any log file you choose, for any error you choose.
 
-**But fail2ban is just a tool, so it should be [properly configured](Properly-fail2ban-configuration).**
+**But fail2ban is just a tool, so it should be [properly configured](Proper-fail2ban-configuration).**
 
 ***
 **[Q]** Fail2ban does not detect some authentication failures resp. banning does not occurred
 <details><summary>Answer</summary>
 
 **[A]** There can be many reasons:
-- corresponding jail for scanning the log file or systemd journal is not enabled (or idle). See [here](Properly-fail2ban-configuration) how the jail can be enabled.
+- corresponding jail for scanning the log file or systemd journal is not enabled (or idle). See [here](Proper-fail2ban-configuration) how the jail can be enabled.
 - the proper path to the log files (parameter `logpath`) resp. proper journal control parameter `journalmatch` should be set for this jail.
 - the IP goes to ban if it makes at least `maxretry` failures within `findtime` seconds. So if you've configured `maxretry=5` and `findtime=10m` (default values) then it needs at least 5 failures (5 attempts) within 10 minutes to ban an IP.<br/>
 Each failure (attempt) will be logged in `fail2ban.log` as:<br/>
