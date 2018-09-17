@@ -6,7 +6,7 @@ Fail2Ban comes out-of-the-box ready to read many standard log files, such as tho
 **But fail2ban is just a tool, so it should be [properly configured](Proper-fail2ban-configuration).**
 
 ***
-**[Q]** Fail2ban does not detect some authentication failures resp. banning does not occurred
+**[Q]** Fail2ban does not detect some authentication failures resp. banning does not occur
 <details><summary>Answer</summary>
 
 **[A]** There can be many reasons:
