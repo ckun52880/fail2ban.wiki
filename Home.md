@@ -2,6 +2,7 @@
 
 ### Getting started
 * [How fail2ban works](How-fail2ban-works)
+* [Developers documentation](https://fail2ban.readthedocs.io)
 
 ---
 ### HowTo's
