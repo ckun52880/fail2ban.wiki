@@ -3,6 +3,7 @@
 ### Getting started
 * [How fail2ban works](How-fail2ban-works)
 * [Developers documentation](https://fail2ban.readthedocs.io)
+* [Best practice](Best-practice)
 
 ---
 ### HowTo's
