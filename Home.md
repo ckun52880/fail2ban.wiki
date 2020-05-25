@@ -7,6 +7,7 @@
 
 ---
 ### HowTo's
+* [Install or upgrade fail2ban manually](How-to-install-or-upgrade-fail2ban-manually)
 * [Test newer fail2ban version](How-to-test-newer-fail2ban-version-resp.-use-fail2ban-standalone-instance)
 * [Create standalone instance](How-to-test-newer-fail2ban-version-resp.-use-fail2ban-standalone-instance)
 * [Ban something other as host/IP, like user or e-mail](How-to-ban-something-other-as-host-(IP-address),-like-user-or-mail,-etc.)
