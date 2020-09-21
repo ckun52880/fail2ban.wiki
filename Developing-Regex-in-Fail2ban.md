@@ -35,7 +35,7 @@ Sadly, latest Bind9 daemon has no configurable field to suppress these false DNS
 
 FIRST PATTERN, FIRST
 ====================
-Hopefully you got a ‘date’ hit. Something like from your `fail2ban-regex -v` (please note the important -v command line option):
+Hopefully you got a ‘date’ hit. Something like from your `fail2ban-regex -v` (please note the important '`-v`' command line option):
 ```bash
 fail2ban-regex -v /tmp/captured.log /etc/fail2ban/filter.d/named-refused.conf
 ```
@@ -47,19 +47,19 @@ Date template hits:
 |  [6] {^LN-BEG}Day(?P<_sep>[-/])MON(?P=_sep)ExYear[ :]?24hour:Minute:Second(?:\.Microseconds)?(?: Zone offset)?
 ...
 ```
-whose output shows `[6]` lines that have matched the date timestamp at the beginning of each line. That’s an excellent good start for troubleshooting.
+whose output shows '`[6]`' lines that have matched the date timestamp at the beginning of each line. That’s an excellent good start for troubleshooting.
 
-In the sad case of [0] match for a date pattern hit, use the `--VD` option along with `-l HEAVYDEBUG` option in your `fail2ban-regex`. Having a [0] means you are dealing with a log text whose `datepattern` that fail2ban has never dealt with before. You’ll need to craft your own `datepattern`.
+In the sad case of '`[0]`' match for a date pattern hit, use the '`--VD`' option along with '`-l HEAVYDEBUG`' option in your `fail2ban-regex`. Having a [0] means you are dealing with a log text whose `datepattern` that fail2ban has never dealt with before. Then, you’ll need to craft your own `datepattern`.
 
 Such unknown `datepattern` shall be a subject for another blog, not here.
 
 PRE-FILTER MATCHED
 ==================
-In every filter file, `prefregex` defaults to `^(?P<content>.+)$`. If you haven’t touch or set the `prefregex`, move on to the next section.
+In every filter file, `prefregex` defaults to '`^(?P<content>.+)$`'. If you haven’t touch or set the `prefregex`, move on to the next section.
 
 Otherwise, `prefregex` becomes your focus in troubleshooting.
 
-You can tell that the (default or customized) `prefregex` actually works if you added `-l HEAVYDEBUG` to your `fail2ban-regex` command line:
+You can tell that the (default or customized) `prefregex` actually works if you added '`-l HEAVYDEBUG`' to your `fail2ban-regex` command line:
 ```bash
 fail2ban-regex \
     -v \
@@ -67,9 +67,7 @@ fail2ban-regex \
     /tmp/captured.log \
     /etc/fail2ban/filter.d/named-refused.conf
 ```
-Remember the above command; we are going to use it each time we modified the filter configuration file: and quite very often. Use your bash history buffer and recall that command, over and over again. Remember.
-
-and its output shows a line starting with `T: Pre-filter matched`:
+and its output shows a line starting with '`T: Pre-filter matched`':
 ```console
 H:   Looking for prefregex '^(?P<content>.+)$'
 T:   Pre-filter matched {'content': ' query-errors: info: client @0x7f01e00004e0 123.123.123.123#80 (sl): view red: query failed (REFUSED) for sl/IN/ANY at query.c:5445'}
@@ -80,11 +78,15 @@ Note: Please note in 'content': value that there is an extra space at the beginn
 
 NEW CONFIG FILE
 ===============
-From there on, we're creating a local-variant of `named-refused.conf` file; all new and modified
+From there on, we will be creating a local-variant of `named-refused.conf` file; all new and modified
 settings are in the new `named-refused.local` file.
 
 With regard to that extra space char, do what I do; incorporate that space into your `prefregex`. Your customized `prefregex` will take away that beginning but lone space character from all your future (and current) `failregex` filter patterns. This makes for an easier-to-read `failpregex` pattern(s).
+
+The new `named-refused.local` file now contains:
 ```ini
+[Definition]
+
 prefregex = ^ <F-CONTENT>.+</F-CONTENT>$
 ```
 The above custom `prefregex` will ensure that that beginning space character is removed before sending the remaining content to the `failregex`.  This new `prefregex` returns just the interesting '`<F-CONTENT>.+</F-CONTENT>$`' which is basically everything after that lone (but unwanted) space char.
@@ -97,9 +99,20 @@ Notice that a space no longer exist before '`query-errors`'.
 
 Everything from the beginning of the first non-space to the end of the line can then be dealt with by our yet-to-be-defined `failregex`.
 
+Test with the new config file, The `named-refused.conf` will include the new `named-refused.local` so   there is still no change in command line, from previous step:
+```bash
+fail2ban-regex \
+    -v \
+    -l HEAVYDEBUG \
+    /tmp/captured.log \
+    /etc/fail2ban/filter.d/named-refused.conf
+```
+Remember the above command; we are going to use it each time we modified the filter configuration file: and quite very often. Use your bash history buffer and recall that command, over and over again. Remember.
+
+
 FAILREGEX MATCHED
 ==================
-Focus on the `failregex` portion of the filter config file.  They're under `[Definition]`. 
+Focus on the `failregex` portion of the filter config file.  They go under `[Definition]` section. 
 
 The catch of using `failregex` is that there MUST be at least one regex group match such as '`<HOST>`', '`<ADDR>`', or '`<F-USER>`'.
 
@@ -204,7 +217,7 @@ NOTE: You are running `fail2ban-regex` between each modification, still getting 
 SIMPLIFICATION
 ==============
 Now for the view part of nameserver error output where `ISC Bind9` handles the view name.
-View name is optional: We may not get a view name on some nameserver installation.
+This view name is an optional but common configuration: We may not get a view name on some type of Bind9 nameserver installation.
 ```ini
 _view_name = [0-9a-zA-Z\._\-]{1,64}
 _view = ( \%(_domain)s\))?: view %(_view_name)s
@@ -219,7 +232,7 @@ NOTE: `fail2ban-regex` between each modification still?
 
 FINAL STRETCH
 =============
-We have the remaining of log text left to go:
+We have the remaining (after that '`<HOST>`') part of log text left to go:
 ```console
 query failed (REFUSED) for sl/IN/ANY at query.c:5445
 ```
@@ -236,7 +249,7 @@ _filespec = [0-9a-zA-Z\._\-]{1,254}
 _codeloc = %(_filespec)s:\d{1,6}
 ```
 
-NOTE: You are running `fail2ban-regex` between each modification? You still getting that non-zero '`Failregex: 6 total match`' under Results?
+NOTE: You are running `fail2ban-regex` between each modification? You still getting that non-zero '`Failregex: 6 total match`' under '`Results`'?
 ```console
 Failregex: 6 total
 |-  #) [# of hits] regular expression
@@ -247,10 +260,68 @@ Ok, you could have paid attention to the last line of the output:
 ```console
 Lines: 6 lines, 0 ignored, 6 matched, 0 missed
 ```
-But I’ve find this to be easily overlooked hence the focal point within the Failregex as being more informative.
+But I find the '`Results`' to be more informative.
 
 CONCLUSION
 ==========
 Now we can add the `'$'` to the end of `failregex`.
 
 Execute `fail2ban-client reload` and watch the blocking begin.
+
+APPENDIX
+========
+
+`named-refused.local` content:
+```ini
+#
+# File: /etc/fail2ban/filter.d/named-refused.local
+# Title: Filter for Bind9 DNS-QUERY-REFUSED messages
+# Program: ISC Bind9 named
+# Version: v9.17.1
+# Description:
+#     Often times the malicious DDoS bots would send an invalid query
+#     with source IP matching its target resulting in a query error (REFUSED).
+#     While this DNS-ACK packet is not a major impediment due to its small
+#     size, we still want to block the offending DDoS participant.
+#
+# Requires the following named.conf settings:
+#     severity dynamic; // or severity info
+#     print-time yes;
+#     print-severity true;
+#     print-category true;
+# in the "query-errors" category of "logging" statement.
+#
+#     logging {
+#         category query-errors { query-errors_file; };
+#         channel query-errors_file {
+#             file "/var/log/named/query-errors.log" versions 3 size 5m;
+#             severity dynamic;
+#             print-time yes;
+#             print-severity true;
+#             print-category true;
+#         };
+#     };
+
+[Definition]
+
+_client = query-errors: info: client @0x[0-9a-f]{8,12}
+
+_domain = [0-9a-zA-Z\._\-]{1,254}
+_view_name = [0-9a-zA-Z\._\-]{1,64}
+_view = ( \(%(_domain)s\))?: view %(_view_name)s
+_dns_tuple = %(_domain)s\/IN\/ANY
+
+_filespec = [0-9a-zA-Z\._\-]{1,254}
+_codeloc = %(_filespec)s:\d{1,6}
+
+_query_refused = query failed \(REFUSED\) for %(_dns_tuple)s at %(_codeloc)s$
+
+prefregex = ^ <F-CONTENT>.+</F-CONTENT>$
+
+# Actual template
+# 19-Sep-2020 11:47:05.576 query-errors: info: client @0x7f06f0000c90 123.123.123.123#80 (example.tld): view red: query failed (REFUSED) for example.tld/IN/ANY at query.c:5445
+
+failregex = ^%(_client)s <HOST>#\d{1,5}%(_view)s: %(_query_refused)s
+
+# Author: Steve Egbert
+```
