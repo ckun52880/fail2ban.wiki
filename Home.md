@@ -28,4 +28,4 @@
 * #### Fail2ban in PHP (powered by [Viktor Szépe](/szepeviktor)):
   - [Ban IP addresses on shared hosting where Fail2ban is not available](Ban-IP-addresses-on-shared-hosting-where-Fail2ban-is-not-available)
 * #### Troubleshooting Regex
-  - [Developing and Troubleshooting Regex in Fail2ban](https://github.com/fail2ban/fail2ban/wiki/Developing-Regex-in-Fail2ban)
+  - [Developing and Troubleshooting Regex in Fail2ban](Developing-Regex-in-Fail2ban)
