@@ -29,6 +29,7 @@ Rinse, lather, repeat often as needed.
 Date Pattern
 ------------
 You first tests for a working `datapattern`:
+```
 ...
 Date template hits:
 |- [# of hits] date format
