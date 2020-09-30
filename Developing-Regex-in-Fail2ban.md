@@ -224,6 +224,14 @@ Focus on the `failregex` portion of the filter config file.  New regex patterns 
 Using `failregex` means that there MUST be at least one regex group match such as:
 * '`<HOST>`' - hostname
 * '`<ADDR>`' - IPv4 or IPv6 address
+
+There are other macros whose value which can then be captured and later used by `action.conf`.  All captured value are then used to customize for a more detailed message that can:
+* send a detailed email, 
+* execute a Unix `wall` message, 
+* send a tweet
+* send SMS/text message.
+
+These macros are listed here for your leisure reading but not used in this example:
 * '`<F-ID>`' - Regex group ID
 * '`<F-PORT>`' - Port number of UDP/TCP/SCTP/DDCP and other transport layers.
 * '`<F-ERRCODE>`' - Error codes, like HTTP status, or shell exit status
