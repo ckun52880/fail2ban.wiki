@@ -8,7 +8,9 @@ TL;DR
 =====
 Basic Test Iteration
 --------------------
-Basically, you will be armed on going back-and-forth with the following commands:
+Basically, you will be armed on going back-and-forth with the following commands in "seemingly-never-ending" cycles.
+
+It's only "seemingly-never-ending" if you're not a Regex expert.
 ```bash
 fail2ban-regex \
     -l HEAVYDEBUG \
@@ -19,7 +21,7 @@ then execute
 ```bash
 $EDITOR /etc/fail2ban/filter.d/named-refused.local
 ```
-Add more pattern to:
+Add more pattern in between those two commands toward:
 * `datapattern` as needed until it pass
 * `prefregex` as needed until it pass
 * `failregex` until it pass
