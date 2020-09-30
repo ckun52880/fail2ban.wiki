@@ -64,7 +64,7 @@ If you have a single-line pattern, skip this section and leave `prefregex` empty
 * process ID (optional)
 * severity level (optional)
 
-So, the `prefregex` is highly dependent on proper supporting of this combinatorial of the above list of patterns (some always there,  and mostly optional) in order to make it work for everyone that uses the application which generates the logs.
+So, the `prefregex` is highly dependent on proper supporting of this combinatorial of the above list of patterns (some always there, and other mostly optional) in order to make it work for everyone that uses the application which generates the logs.
 
 Secondary benefit of `prefregex` is to ensure that `failregex` is  left with the most dynamic part of the line.  `prefregex` takes that most common part (see above list) of the line.
 
