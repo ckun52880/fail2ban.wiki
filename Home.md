@@ -24,6 +24,11 @@
   - [Fail2ban Troubleshooting](Troubleshooting)
   - [How fail2ban substitution resp. runtime interpolation works](How-fail2ban-substitution-resp.-runtime-interpolation-works)
 ---
+#### Design
+* #### Directory, Files, and File Formats
+  - [Directory Layout]
+  - [File Names and Format]
+---
 ### Miscellaneous
 * #### Fail2ban in PHP (powered by [Viktor Szépe](/szepeviktor)):
   - [Ban IP addresses on shared hosting where Fail2ban is not available](Ban-IP-addresses-on-shared-hosting-where-Fail2ban-is-not-available)
