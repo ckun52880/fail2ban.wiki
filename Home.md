@@ -32,5 +32,7 @@
 ### Miscellaneous
 * #### Fail2ban in PHP (powered by [Viktor Szépe](/szepeviktor)):
   - [Ban IP addresses on shared hosting where Fail2ban is not available](Ban-IP-addresses-on-shared-hosting-where-Fail2ban-is-not-available)
+* #### Fail2ban on OpenWRT:
+  - https://github.com/peci1/fail2ban_openwrt
 * #### Troubleshooting Regex
   - [Developing and Troubleshooting Regex in Fail2ban](Developing-Regex-in-Fail2ban)
