@@ -28,9 +28,6 @@ First if you'll see at least 5 such lines with this IP address within 10 minutes
 - each failure should match a regular expressions (from stock fail2ban or local customized in jail.local, some filter from `/etc/fail2ban/filter.d`, etc). It may be, that the expression or some part of it is not good enough.
 You can use another fail2ban tool `fail2ban-regex` to check resp. build your own `failregex`.
 Note: fail2ban tries to search the match not the original string - the datetime value (matched `datepattern`) will be cut out from it before searching.
-- the banning action is not specified resp. something going wrong by execution of the ban-action. For example if iptables action used, you can verify it by checking of iptables entries, where you should find the fail2ban jail name (prefixed with `f2b-`) as chain and the rule corresponding the IP address.<br/>
-Mostly you'll see then too many log-lines like following in the `fail2ban.log`:<br/>
-`  NOTICE  [jail] 192.0.2.25 already banned`<br/>
 </details>
 <details><summary>Examine interpolated configuration (dump)</summary>
 <br/>
@@ -59,9 +56,13 @@ You should then see something like that:
 **[Q]** Ban takes place but does not work, the intruder is still able to connect and continues an attack
 <details><summary>Answer</summary>
 
-**[A]** If there are `Ban` messages in fail2ban log, but the banning seems not to work, so that the intruder continues an attack and mostly there are many messages `Already banned` (also several minutes after ban occurred), it could have many reasons:
+**[A]** If there are `Ban` messages in fail2ban log for the jail, but the banning seems not to work, so the intruder is able to continue an attack.<br/>
+Mostly you'd also see too many notices like `[jail] 192.0.2.25 already banned` in the fail2ban log (also several minutes after ban occurred).
+
+It could have many reasons:
 - there is no banning action (mostly set as parameter `banaction`) or the action is not suitable to ban this ticket: for instance cannot ban this IP family (such as not IPv6 capable), or trying to ban not IP-based ticket (like user or session-ID) with IP-based action, etc<br/>
-  (firstly check for errors in fail2ban log immediately after ban and at start of fail2ban);
+  Or something going wrong by execution of the ban-action - firstly check for errors in fail2ban log immediately after ban and at start of fail2ban.<br/>
+  Also make sure that action creates expected tables, chains and rules in the related net-filter subsystem, for example if some iptables action used, one can verify it by checking of iptables entries (with `iptables -nL`), where one should find the fail2ban jail name (prefixed with `f2b-`) as chain and the rule corresponding the IP address.
 - firewall or net-filter based action does not work at all or for some constellation:
   * port-based action gets wrong port, for instance service `sshd` listening to port 2222, but in jail the `port` is still set default value 22<br/>
     (solution is to specify `port = 2222` for this jail or to switch to all-ports banning action, like `banaction = iptables-allports`);
