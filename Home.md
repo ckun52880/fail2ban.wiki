@@ -38,3 +38,5 @@
   - https://github.com/peci1/fail2ban_openwrt
 * #### Troubleshooting Regex
   - [Developing and Troubleshooting Regex in Fail2ban](Developing-Regex-in-Fail2ban)
+* #### Sharing Fail2ban IP lists over the Internet with vallumd
+  - https://codeberg.org/stintel/vallumd
