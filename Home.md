@@ -7,6 +7,7 @@
 
 ---
 ### HowTo's
+* [Install fail2ban on your Linux distribution](How-to-install-fail2ban-packages)
 * [Install or upgrade fail2ban manually](How-to-install-or-upgrade-fail2ban-manually)
 * [Test newer fail2ban version](How-to-test-newer-fail2ban-version-resp.-use-fail2ban-standalone-instance)
 * [Create standalone instance](How-to-test-newer-fail2ban-version-resp.-use-fail2ban-standalone-instance)
