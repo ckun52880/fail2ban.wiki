@@ -1,4 +1,4 @@
-- [CentOS / RHEL Based](#[centoscentos-streamrhel-based-operating-systems](#centos--centos-stream--rhel-based-operating-systems))
+- [CentOS / RHEL Based](#centos--centos-stream--rhel-based-operating-systems)
 - [Debian / Ubuntu](#debian--ubuntu)
 - [Fedora](#fedora)
 - [another](#if-your-system-is-not-listed)
