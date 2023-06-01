@@ -88,4 +88,4 @@ Allow SSH access through UFW and then enable the firewall:
 
 ## if your system is not listed
 
-You can [install the packages manually]().
+You can [install the packages manually](https://github.com/fail2ban/fail2ban).
