@@ -21,6 +21,7 @@
   - [Ban takes place but does not work, the intruder is still able to connect and continues an attack](How-fail2ban-works)
   - [Fail2ban detects resp. incorrectly blocks some authentication attempts as failure (e. g. bans my IP address)](How-fail2ban-works)
   - [Fail2ban does not ban and logs include iptables v...: unknown option "-w"](How-fail2ban-works)
+  - [After Fail2ban starts, I'm not seeing the filter chains I expect as per my configuration](How-fail2ban-works)
 
 * #### Configuration
   - [Proper fail2ban configuration](Proper-fail2ban-configuration)
